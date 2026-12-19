@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { QrCode, MessageSquare, Code2, Sparkles } from "lucide-react";
+import { QrCode, MessageSquare, Code2, Sparkles, Calculator } from "lucide-react";
 import { ReviewLinkQrTool } from "@/components/ReviewLinkQrTool";
 import { AiReplyTool } from "@/components/AiReplyTool";
 import { ReviewWidgetTool } from "@/components/ReviewWidgetTool";
+import { ReviewRoiAndScripts } from "@/components/ReviewRoiAndScripts";
 
 export default function AppDashboardPage() {
-  const [tab, setTab] = useState<"qr" | "reply" | "widget">("qr");
+  const [tab, setTab] = useState<"qr" | "reply" | "widget" | "playbook">("qr");
 
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
@@ -23,9 +24,10 @@ export default function AppDashboardPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           {[
-            { id: "qr" as const, label: "QR & Funnel Kit", icon: QrCode },
+            { id: "qr" as const, label: "QR & Print Card", icon: QrCode },
             { id: "reply" as const, label: "AI Reply Desk", icon: MessageSquare },
             { id: "widget" as const, label: "Site Badge Widget", icon: Code2 },
+            { id: "playbook" as const, label: "SMS Playbook & ROI", icon: Calculator },
           ].map((t) => {
             const Icon = t.icon;
             return (
@@ -50,6 +52,7 @@ export default function AppDashboardPage() {
       {tab === "qr" && <ReviewLinkQrTool />}
       {tab === "reply" && <AiReplyTool />}
       {tab === "widget" && <ReviewWidgetTool />}
+      {tab === "playbook" && <ReviewRoiAndScripts />}
     </main>
   );
 }

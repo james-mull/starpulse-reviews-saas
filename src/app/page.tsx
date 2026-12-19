@@ -10,6 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ReviewLinkQrTool } from "@/components/ReviewLinkQrTool";
+import { ReviewRoiAndScripts } from "@/components/ReviewRoiAndScripts";
 import { COMPETITORS, INDUSTRIES } from "@/data/seoCatalog";
 
 export default function HomePage() {
@@ -124,6 +125,11 @@ export default function HomePage() {
             );
           })}
         </div>
+      </section>
+
+      {/* Interactive ROI Calculator & SMS Playbook */}
+      <section className="space-y-4">
+        <ReviewRoiAndScripts />
       </section>
 
       {/* Pricing Comparison */}

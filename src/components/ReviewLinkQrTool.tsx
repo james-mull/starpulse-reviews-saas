@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import Link from "next/link";
-import { Copy, Check, Download, ExternalLink, QrCode, Sparkles, Star } from "lucide-react";
+import { Copy, Check, Download, ExternalLink, QrCode, Sparkles, Star, Printer } from "lucide-react";
 
 export function ReviewLinkQrTool({
   defaultBusiness = "Summit Roofing & Exteriors",
@@ -54,6 +54,34 @@ export function ReviewLinkQrTool({
       setCopiedSms(true);
       setTimeout(() => setCopiedSms(false), 1800);
     }
+  }
+
+  function handlePrintCard() {
+    if (!qrDataUrl) return;
+    const win = window.open("", "_blank", "width=650,height=800");
+    if (!win) return;
+    const biz = (businessName || "Your Business").replace(/</g, "&lt;");
+    win.document.write(`<!doctype html><html><head><title>${biz} — 5-Star Review QR Card</title>
+      <style>
+        body{font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f4f4f5;}
+        .card{background:#fff;border:3px solid #18181b;border-radius:24px;padding:40px 36px;max-width:420px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.12);}
+        .stars{color:#f59e0b;font-size:34px;letter-spacing:4px;margin-bottom:10px;}
+        h1{margin:0 0 8px;font-size:26px;color:#09090b;}
+        p{margin:0 0 22px;font-size:15px;color:#52525b;line-height:1.5;}
+        img{width:240px;height:240px;border:2px solid #e4e4e7;border-radius:16px;padding:10px;}
+        .steps{margin-top:20px;font-size:13px;color:#3f3f46;font-weight:600;}
+        @media print{body{background:#fff;}.card{box-shadow:none;}}
+      </style></head><body>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <h1>${biz}</h1>
+        <p>Loved our work today? Point your phone camera at the code below to leave us a quick 10-second Google review!</p>
+        <img src="${qrDataUrl}" alt="QR Code" />
+        <div class="steps">1. Open Camera &nbsp;•&nbsp; 2. Tap Link &nbsp;•&nbsp; 3. Share Your Experience</div>
+      </div>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),250);}</script>
+      </body></html>`);
+    win.document.close();
   }
 
   return (
@@ -178,14 +206,24 @@ export function ReviewLinkQrTool({
           )}
         </div>
         {qrDataUrl && (
-          <a
-            href={qrDataUrl}
-            download={`${slug || "google-review"}-qr.png`}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs transition"
-          >
-            <Download className="w-4 h-4" />
-            Download Print-Ready QR (PNG)
-          </a>
+          <div className="space-y-2">
+            <a
+              href={qrDataUrl}
+              download={`${slug || "google-review"}-qr.png`}
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs transition"
+            >
+              <Download className="w-4 h-4" />
+              Download Print-Ready QR (PNG)
+            </a>
+            <button
+              type="button"
+              onClick={handlePrintCard}
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              Print Counter Stand / Crew Card (PDF)
+            </button>
+          </div>
         )}
       </div>
     </div>
